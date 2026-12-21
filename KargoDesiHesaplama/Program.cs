@@ -6,12 +6,12 @@
         // "static" oldukları için tüm metotlar bunlara erişebilir.
         // Bu, ödevdeki "değişken kapsamı" şartının global örneği.
         const int MAKS_KAYIT = 100;                       // sabit: değiştirilemez
-        static string[] takipNo     = new string[MAKS_KAYIT];
-        static string[] gonderici   = new string[MAKS_KAYIT];
-        static string[] alici       = new string[MAKS_KAYIT];
-        static double[] desi        = new double[MAKS_KAYIT];
+        static string[] takipNo = new string[MAKS_KAYIT];
+        static string[] gonderici = new string[MAKS_KAYIT];
+        static string[] alici = new string[MAKS_KAYIT];
+        static double[] desi = new double[MAKS_KAYIT];
         static string[] paketSinifi = new string[MAKS_KAYIT];
-        static double[] ucret       = new double[MAKS_KAYIT];
+        static double[] ucret = new double[MAKS_KAYIT];
         static int kayitSayisi = 0;                       // kaç gönderi kaydedildi
 
         static void Main(string[] args)
@@ -38,10 +38,10 @@
                 switch (secim)
                 {
                     case "1":
-                        Console.WriteLine("(Gönderi ekleme yakında eklenecek)");
+                        GonderiEkle();
                         break;
                     case "2":
-                        Console.WriteLine("(Listeleme yakında eklenecek)");
+                        Listele();
                         break;
                     case "3":
                         Console.WriteLine("(Arama yakında eklenecek)");
@@ -79,7 +79,7 @@
                 Console.WriteLine("Hatalı giriş! Lütfen 0'dan büyük bir sayı girin.");
             }
         }
-                // ---- DESİ HESAPLAMA (değer döndüren metot + aritmetik operatörler) ----
+        // ---- DESİ HESAPLAMA (değer döndüren metot + aritmetik operatörler) ----
         // Formül: (En x Boy x Yükseklik) / 3000
         static double DesiHesapla(double en, double boy, double yukseklik)
         {
@@ -99,7 +99,16 @@
 
         // ---- TABAN ÜCRET (switch-case) ----
         static double TabanUcret(string sinif)
-        {        // ---- AKTARMA EK ÜCRETİ (ÖZ YİNELEMELİ / RECURSIVE METOT) ----
+        {
+            switch (sinif)
+            {
+                case "Küçük": return 50;
+                case "Orta": return 100;
+                case "Büyük": return 200;
+                default: return 0;
+            }
+        }
+        // ---- AKTARMA EK ÜCRETİ (ÖZ YİNELEMELİ / RECURSIVE METOT) ----
         // Kargo her aktarma bölgesinden geçtiğinde ek ücret artarak eklenir:
         // 1. bölge 10 TL, 2. bölge 20 TL, 3. bölge 30 TL ...
         // Örnek: 3 bölge -> 30 + 20 + 10 = 60 TL
@@ -112,12 +121,80 @@
             // Metot KENDİNİ bir eksik bölgeyle tekrar çağırıyor
             return bolgeSayisi * 10 + AktarmaUcreti(bolgeSayisi - 1);
         }
-            switch (sinif)
+
+        // ---- YENİ GÖNDERİ EKLEME ----
+        static void GonderiEkle()
+        {
+            // Dizi dolduysa yeni kayıt alma
+            if (kayitSayisi >= MAKS_KAYIT)
             {
-                case "Küçük": return 50;
-                case "Orta":  return 100;
-                case "Büyük": return 200;
-                default:      return 0;
+                Console.WriteLine("Kayıt kapasitesi doldu!");
+                return;
+            }
+
+            Console.Write("Gönderici adı: ");
+            string gondericiAdi = Console.ReadLine() ?? "";
+            Console.Write("Alıcı adı: ");
+            string aliciAdi = Console.ReadLine() ?? "";
+
+            // Ölçüler: 0 veya negatif girilirse PozitifSayiAl tekrar sorar
+            double en = PozitifSayiAl("En (cm): ");
+            double boy = PozitifSayiAl("Boy (cm): ");
+            double yukseklik = PozitifSayiAl("Yükseklik (cm): ");
+
+            // Aktarma bölgesi 0 olabilir, bu yüzden ayrı bir TryParse döngüsü
+            int bolge;
+            Console.Write("Aktarma bölgesi sayısı (0 veya üzeri): ");
+            while (!int.TryParse(Console.ReadLine(), out bolge) || bolge < 0)
+            {
+                Console.Write("Hatalı giriş! 0 veya daha büyük bir tam sayı girin: ");
+            }
+
+            // Arkadaşımın yazdığı metotlar burada kullanılıyor
+            double hesaplananDesi = DesiHesapla(en, boy, yukseklik);
+            string sinif = PaketSinifiBul(hesaplananDesi);
+            double taban = TabanUcret(sinif);
+            double ekUcret = AktarmaUcreti(bolge);   // recursive
+            double toplam = taban + ekUcret;
+
+            // Otomatik takip numarası: KRG1001, KRG1002 ...
+            string yeniTakipNo = "KRG" + (1001 + kayitSayisi);
+
+            // Bilgileri dizilerin sıradaki boş yerine kaydet
+            takipNo[kayitSayisi] = yeniTakipNo;
+            gonderici[kayitSayisi] = gondericiAdi;
+            alici[kayitSayisi] = aliciAdi;
+            desi[kayitSayisi] = hesaplananDesi;
+            paketSinifi[kayitSayisi] = sinif;
+            ucret[kayitSayisi] = toplam;
+            kayitSayisi++;   // bir sonraki kayıt için sayacı artır
+
+            Console.WriteLine();
+            Console.WriteLine("--- GÖNDERİ KAYDEDİLDİ ---");
+            Console.WriteLine($"Takip No     : {yeniTakipNo}");
+            Console.WriteLine($"Desi         : {hesaplananDesi:F2}");
+            Console.WriteLine($"Paket Sınıfı : {sinif}");
+            Console.WriteLine($"Taban Ücret  : {taban:F2} TL");
+            Console.WriteLine($"Aktarma Ücr. : {ekUcret:F2} TL ({bolge} bölge)");
+            Console.WriteLine($"TOPLAM       : {toplam:F2} TL");
+        }
+
+        // ---- TÜM GÖNDERİLERİ LİSTELEME (for döngüsü) ----
+        static void Listele()
+        {
+            if (kayitSayisi == 0)
+            {
+                Console.WriteLine("Henüz kayıtlı gönderi yok.");
+                return;
+            }
+
+            // Başlık satırı: -10 sola, 8 sağa hizalı sütun genişliği
+            Console.WriteLine($"{"Takip No",-10}{"Gönderici",-15}{"Alıcı",-15}{"Desi",8}{"Sınıf",8}{"Ücret (TL)",12}");
+            Console.WriteLine(new string('-', 68));
+
+            for (int i = 0; i < kayitSayisi; i++)
+            {
+                Console.WriteLine($"{takipNo[i],-10}{gonderici[i],-15}{alici[i],-15}{desi[i],8:F2}{paketSinifi[i],8}{ucret[i],12:F2}");
             }
         }
     }
