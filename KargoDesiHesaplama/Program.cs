@@ -47,7 +47,7 @@
                         Ara();
                         break;
                     case "4":
-                    Console.WriteLine("(Sıralama yakında eklenecek)");
+                        Sirala();
                         break;
                     case "5":
                         devam = false;               // döngüyü bitirir
@@ -197,7 +197,7 @@
                 Console.WriteLine($"{takipNo[i],-10}{gonderici[i],-15}{alici[i],-15}{desi[i],8:F2}{paketSinifi[i],8}{ucret[i],12:F2}");
             }
         }
-                // ---- GÖNDERİ ARAMA (string metotları: Trim, ToUpper, Contains) ----
+        // ---- GÖNDERİ ARAMA (string metotları: Trim, ToUpper, Contains) ----
         static void Ara()
         {
             if (kayitSayisi == 0)
@@ -229,6 +229,36 @@
 
             if (!bulundu)
                 Console.WriteLine("Aranan kriterde gönderi bulunamadı.");
+        }
+
+        // ---- ÜCRETE GÖRE SIRALAMA (Array.Sort + foreach) ----
+        static void Sirala()
+        {
+            if (kayitSayisi == 0)
+            {
+                Console.WriteLine("Henüz kayıtlı gönderi yok.");
+                return;
+            }
+
+            // Asıl dizileri bozmamak için ücretlerin bir kopyasını ve
+            // her kaydın sıra numarasını (indeks) tutan bir dizi oluşturuyoruz
+            double[] siraliUcret = new double[kayitSayisi];
+            int[] indeks = new int[kayitSayisi];
+            for (int i = 0; i < kayitSayisi; i++)
+            {
+                siraliUcret[i] = ucret[i];
+                indeks[i] = i;
+            }
+
+            // Array.Sort(anahtar, eşlik eden): ücretleri küçükten büyüğe sıralar,
+            // indeks dizisi de ücretlerle birlikte aynı şekilde yer değiştirir
+            Array.Sort(siraliUcret, indeks);
+
+            Console.WriteLine("--- ÜCRETE GÖRE SIRALI GÖNDERİLER (artan) ---");
+            foreach (int i in indeks)
+            {
+                Console.WriteLine($"{takipNo[i]} | {alici[i]} | {paketSinifi[i]} | {ucret[i]:F2} TL");
+            }
         }
     }
 }
