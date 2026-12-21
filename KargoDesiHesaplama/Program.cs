@@ -79,5 +79,46 @@
                 Console.WriteLine("Hatalı giriş! Lütfen 0'dan büyük bir sayı girin.");
             }
         }
+                // ---- DESİ HESAPLAMA (değer döndüren metot + aritmetik operatörler) ----
+        // Formül: (En x Boy x Yükseklik) / 3000
+        static double DesiHesapla(double en, double boy, double yukseklik)
+        {
+            return (en * boy * yukseklik) / 3000;
+        }
+
+        // ---- PAKET SINIFI (if - else if - else) ----
+        static string PaketSinifiBul(double desiDegeri)
+        {
+            if (desiDegeri <= 5)
+                return "Küçük";
+            else if (desiDegeri <= 20)
+                return "Orta";
+            else
+                return "Büyük";
+        }
+
+        // ---- TABAN ÜCRET (switch-case) ----
+        static double TabanUcret(string sinif)
+        {        // ---- AKTARMA EK ÜCRETİ (ÖZ YİNELEMELİ / RECURSIVE METOT) ----
+        // Kargo her aktarma bölgesinden geçtiğinde ek ücret artarak eklenir:
+        // 1. bölge 10 TL, 2. bölge 20 TL, 3. bölge 30 TL ...
+        // Örnek: 3 bölge -> 30 + 20 + 10 = 60 TL
+        static double AktarmaUcreti(int bolgeSayisi)
+        {
+            // Durma koşulu (base case): bölge kalmadıysa ek ücret yok
+            if (bolgeSayisi <= 0)
+                return 0;
+
+            // Metot KENDİNİ bir eksik bölgeyle tekrar çağırıyor
+            return bolgeSayisi * 10 + AktarmaUcreti(bolgeSayisi - 1);
+        }
+            switch (sinif)
+            {
+                case "Küçük": return 50;
+                case "Orta":  return 100;
+                case "Büyük": return 200;
+                default:      return 0;
+            }
+        }
     }
 }
