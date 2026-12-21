@@ -79,5 +79,34 @@
                 Console.WriteLine("Hatalı giriş! Lütfen 0'dan büyük bir sayı girin.");
             }
         }
+                // ---- DESİ HESAPLAMA (değer döndüren metot + aritmetik operatörler) ----
+        // Formül: (En x Boy x Yükseklik) / 3000
+        static double DesiHesapla(double en, double boy, double yukseklik)
+        {
+            return (en * boy * yukseklik) / 3000;
+        }
+
+        // ---- PAKET SINIFI (if - else if - else) ----
+        static string PaketSinifiBul(double desiDegeri)
+        {
+            if (desiDegeri <= 5)
+                return "Küçük";
+            else if (desiDegeri <= 20)
+                return "Orta";
+            else
+                return "Büyük";
+        }
+
+        // ---- TABAN ÜCRET (switch-case) ----
+        static double TabanUcret(string sinif)
+        {
+            switch (sinif)
+            {
+                case "Küçük": return 50;
+                case "Orta":  return 100;
+                case "Büyük": return 200;
+                default:      return 0;
+            }
+        }
     }
 }
