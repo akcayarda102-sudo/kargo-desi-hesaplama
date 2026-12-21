@@ -44,10 +44,10 @@
                         Listele();
                         break;
                     case "3":
-                        Console.WriteLine("(Arama yakında eklenecek)");
+                        Ara();
                         break;
                     case "4":
-                        Console.WriteLine("(Sıralama yakında eklenecek)");
+                    Console.WriteLine("(Sıralama yakında eklenecek)");
                         break;
                     case "5":
                         devam = false;               // döngüyü bitirir
@@ -196,6 +196,39 @@
             {
                 Console.WriteLine($"{takipNo[i],-10}{gonderici[i],-15}{alici[i],-15}{desi[i],8:F2}{paketSinifi[i],8}{ucret[i],12:F2}");
             }
+        }
+                // ---- GÖNDERİ ARAMA (string metotları: Trim, ToUpper, Contains) ----
+        static void Ara()
+        {
+            if (kayitSayisi == 0)
+            {
+                Console.WriteLine("Henüz kayıtlı gönderi yok.");
+                return;
+            }
+
+            Console.Write("Aranacak takip no veya alıcı adı: ");
+            // Trim: baştaki/sondaki boşlukları siler, ToUpper: büyük harfe çevirir
+            string aranan = (Console.ReadLine() ?? "").Trim().ToUpper();
+
+            if (aranan == "")
+            {
+                Console.WriteLine("Boş arama yapılamaz.");
+                return;
+            }
+
+            bool bulundu = false;
+            for (int i = 0; i < kayitSayisi; i++)
+            {
+                // Takip no tam eşleşmeli, alıcı adında ise parça araması (Contains)
+                if (takipNo[i].ToUpper() == aranan || alici[i].ToUpper().Contains(aranan))
+                {
+                    Console.WriteLine($"{takipNo[i]} | {gonderici[i]} -> {alici[i]} | {desi[i]:F2} desi | {paketSinifi[i]} | {ucret[i]:F2} TL");
+                    bulundu = true;
+                }
+            }
+
+            if (!bulundu)
+                Console.WriteLine("Aranan kriterde gönderi bulunamadı.");
         }
     }
 }
