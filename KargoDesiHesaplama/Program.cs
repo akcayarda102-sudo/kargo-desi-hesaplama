@@ -31,6 +31,7 @@
                 Console.WriteLine("3. Gönderi ara");
                 Console.WriteLine("4. Ücrete göre sırala");
                 Console.WriteLine("5. Çıkış");
+                Console.WriteLine("6. Toplam kazancı göster");
                 Console.Write("Seçiminiz: ");
                 string secim = Console.ReadLine();
 
@@ -53,8 +54,11 @@
                         devam = false;               // döngüyü bitirir
                         Console.WriteLine("Programdan çıkılıyor...");
                         break;
+                    case "6":
+                        ToplamKazanc();
+                        break;
                     default:
-                        Console.WriteLine("Hatalı seçim! 1-5 arasında bir sayı girin.");
+                        Console.WriteLine("Hatalı seçim! 1-6 arasında bir sayı girin.");
                         break;
                 }
             }
@@ -260,5 +264,23 @@
                 Console.WriteLine($"{takipNo[i]} | {alici[i]} | {paketSinifi[i]} | {ucret[i]:F2} TL");
             }
         }
+                // ---- TOPLAM KAZANÇ ----
+        static void ToplamKazanc()
+        {
+            if (kayitSayisi == 0)
+            {
+                Console.WriteLine("Kayıt bulunamadı");
+                return;
+            }
+
+            double toplam = 0;
+            for (int i = 0; i < kayitSayisi; i++)
+            {
+            toplam += ucret[i];
+            }
+
+           Console.WriteLine($"Toplam kazanç: {toplam:F2} TL");
+        }
+
     }
 }
