@@ -32,6 +32,7 @@
                 Console.WriteLine("4. Ücrete göre sırala");
                 Console.WriteLine("5. Çıkış");
                 Console.WriteLine("6. Toplam kazancı göster");
+                Console.WriteLine("7. En pahalı gönderiyi göster");
                 Console.Write("Seçiminiz: ");
                 string secim = Console.ReadLine();
 
@@ -57,8 +58,12 @@
                     case "6":
                         ToplamKazanc();
                         break;
+                    case "7":
+                        EnPahali();
+
+                        break;
                     default:
-                        Console.WriteLine("Hatalı seçim! 1-6 arasında bir sayı girin.");
+                        Console.WriteLine("Hatalı seçim! 1-7 arasında bir sayı girin.");
                         break;
                 }
             }
@@ -264,7 +269,7 @@
                 Console.WriteLine($"{takipNo[i]} | {alici[i]} | {paketSinifi[i]} | {ucret[i]:F2} TL");
             }
         }
-                // ---- TOPLAM KAZANÇ ----
+        // ---- TOPLAM KAZANÇ ----
         static void ToplamKazanc()
         {
             if (kayitSayisi == 0)
@@ -276,10 +281,30 @@
             double toplam = 0;
             for (int i = 0; i < kayitSayisi; i++)
             {
-            toplam += ucret[i];
+                toplam += ucret[i];
             }
 
-           Console.WriteLine($"Toplam kazanç: {toplam:F2} TL");
+            Console.WriteLine($"Toplam kazanç: {toplam:F2} TL");
+        }
+                // ---- EN PAHALI GÖNDERİ ----
+        static void EnPahali()
+        {
+            if (kayitSayisi == 0)
+            {
+                Console.WriteLine("Kayıt bulunamadı");
+                return;
+            }
+
+            int enBuyuk = 0;
+            for (int i = 1; i < kayitSayisi; i++)
+            {
+                if (ucret[i] > ucret[enBuyuk])
+                {
+                    enBuyuk = i;
+                }
+            }
+
+            Console.WriteLine($"En pahalı: {takipNo[enBuyuk]} | {alici[enBuyuk]} | {ucret[enBuyuk]:F2} TL");
         }
 
     }
