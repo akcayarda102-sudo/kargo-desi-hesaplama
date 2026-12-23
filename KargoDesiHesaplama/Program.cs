@@ -159,7 +159,7 @@
                 Console.Write("Hatalı giriş! 0 veya daha büyük bir tam sayı girin: ");
             }
 
-            // Arkadaşımın yazdığı metotlar burada kullanılıyor
+            // Hesaplama metotları burada kullanılıyor
             double hesaplananDesi = DesiHesapla(en, boy, yukseklik);
             string sinif = PaketSinifiBul(hesaplananDesi);
             double taban = TabanUcret(sinif);
